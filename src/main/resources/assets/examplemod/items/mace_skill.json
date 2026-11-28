@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "examplemod:item/mace_skill"
+    "model": "examplemod:item/tree/mace_skill"
   }
 }

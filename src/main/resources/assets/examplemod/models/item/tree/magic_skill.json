@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "examplemod:item/duel_swords"
+    "layer0": "examplemod:item/tree/magic_skill"
   }
 }

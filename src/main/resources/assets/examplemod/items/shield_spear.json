@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "examplemod:item/shield_spear"
+    "model": "examplemod:item/tree/shield_spear"
   }
 }

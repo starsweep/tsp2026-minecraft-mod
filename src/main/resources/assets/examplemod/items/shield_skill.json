@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "examplemod:item/shield_skill"
+    "model": "examplemod:item/tree/shield_skill"
   }
 }

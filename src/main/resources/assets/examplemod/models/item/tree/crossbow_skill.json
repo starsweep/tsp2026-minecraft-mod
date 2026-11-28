@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "examplemod:item/triple_bow"
+    "layer0": "examplemod:item/tree/crossbow_skill"
   }
 }

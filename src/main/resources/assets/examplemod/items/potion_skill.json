@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "examplemod:item/potion_skill"
+    "model": "examplemod:item/tree/potion_skill"
   }
 }

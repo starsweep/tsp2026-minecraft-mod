@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "examplemod:item/bow_skill"
+    "model": "examplemod:item/tree/bow_skill"
   }
 }

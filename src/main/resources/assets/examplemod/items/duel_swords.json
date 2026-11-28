@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "examplemod:item/duel_swords"
+    "model": "examplemod:item/tree/duel_swords"
   }
 }

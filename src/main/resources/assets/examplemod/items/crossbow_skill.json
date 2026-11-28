@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "examplemod:item/crossbow_skill"
+    "model": "examplemod:item/tree/crossbow_skill"
   }
 }

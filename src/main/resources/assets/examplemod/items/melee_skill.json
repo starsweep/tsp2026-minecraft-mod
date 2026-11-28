@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "examplemod:item/melee_skill"
+    "model": "examplemod:item/tree/melee_skill"
   }
 }
