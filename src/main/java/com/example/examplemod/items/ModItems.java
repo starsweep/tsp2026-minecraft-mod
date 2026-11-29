@@ -254,7 +254,7 @@ public class ModItems {
                             .component(ModDataComponents.EFFECT.get(), MobEffects.WITHER);
                 });
 
-        FLASK_INSTADMG = ITEMS.registerItem("flaskharming", FlaskItem::new,
+        FLASK_INSTADMG = ITEMS.registerItem("harming_flask", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Harming")
@@ -265,7 +265,7 @@ public class ModItems {
                             .component(ModDataComponents.EFFECT.get(), MobEffects.INSTANT_DAMAGE);
                 });
 
-        FLASK_INSTAHEAL = ITEMS.registerItem("flaskhealing", FlaskItem::new,
+        FLASK_INSTAHEAL = ITEMS.registerItem("health_flask", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Healing")
