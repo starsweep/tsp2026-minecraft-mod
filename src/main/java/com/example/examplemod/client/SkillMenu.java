@@ -19,6 +19,8 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 import static com.example.examplemod.client.ModKeyMappings.OPEN_MENU;
 
@@ -26,6 +28,9 @@ import static com.example.examplemod.client.ModKeyMappings.OPEN_MENU;
 public class SkillMenu extends Screen {
     private static final int NODE_SIZE = 24;
     private static final int MARGIN = 20;
+
+    private static final int COST_OK = 0xFF9BCF7F; // soft green
+    private static final int COST_NO = 0xFFD98880; // soft red
 
     private double offsetX = 0, offsetY = 0, scale = 1;
 
@@ -101,14 +106,26 @@ public class SkillMenu extends Screen {
             g.item(new ItemStack(node.icon()), -8, -8); // items are 16x16, so -8 centers them
             g.pose().popMatrix();
 
+            // Price badge
+            if (!unlocked().contains(node.id()) && isAvailable(node) && scale >= 0.6) {
+                String price = String.valueOf(node.cost());
+                int bw = font.width(price) + 3;
+                int bh = font.lineHeight + 1;
+
+                g.pose().pushMatrix();
+                g.pose().translate(x + s + 2, y - 3);
+                g.pose().scale(0.75f, 0.75f);
+                g.fill(-bw, 0, 0, bh, 0xB0000000);
+                g.text(font, price, -bw + 2, 1, canAfford(node) ? COST_OK : COST_NO);
+                g.pose().popMatrix();
+            }
+
             if (hit(node, mouseX, mouseY)) hovered = node;
         }
 
         g.disableScissor();
 
-        if (hovered != null) {
-            g.text(font, hovered.id(), mouseX + 8, mouseY - 12, 0xFFFFFFFF);
-        }
+        if (hovered != null) drawTooltip(g, hovered, mouseX, mouseY);
     }
 
     // L-shaped connector: horizontal then vertical
@@ -185,5 +202,71 @@ public class SkillMenu extends Screen {
             return true;
         }
         return super.keyPressed(k);
+    }
+
+    private boolean canAfford(SkillNode n) {
+        var p = Minecraft.getInstance().player;
+        return p != null && (p.isCreative() || p.experienceLevel >= n.cost());
+    }
+
+    private record Line(String text, int color) {}
+
+    private List<String> wrap(String text, int maxWidth) {
+        List<String> out = new ArrayList<>();
+        StringBuilder line = new StringBuilder();
+        for (String word : text.split(" ")) {
+            String test = line.isEmpty() ? word : line + " " + word;
+            if (font.width(test) > maxWidth && !line.isEmpty()) {
+                out.add(line.toString());
+                line = new StringBuilder(word);
+            } else {
+                line = new StringBuilder(test);
+            }
+        }
+        if (!line.isEmpty()) out.add(line.toString());
+        return out;
+    }
+
+    private void drawTooltip(GuiGraphicsExtractor g, SkillNode n, int mouseX, int mouseY) {
+        int maxTextWidth = 160;
+        List<Line> lines = new ArrayList<>();
+
+        lines.add(new Line(n.id(), 0xFFFFFFFF));
+        for (String s : wrap(n.description(), maxTextWidth)) lines.add(new Line(s, 0xFFAAAAAA));
+        if (!n.flavorText().equals("TODO")) {
+            for (String s : wrap(n.flavorText(), maxTextWidth)) lines.add(new Line(s, 0xFF777777));
+        }
+
+        if (unlocked().contains(n.id())) {
+            lines.add(new Line("Unlocked", 0xFFE0B040));
+        } else if (!isAvailable(n)) {
+            List<String> missing = n.parents().stream().filter(p -> !unlocked().contains(p)).toList();
+            lines.add(new Line("Requires: " + String.join(", ", missing), COST_NO));
+        } else {
+            lines.add(new Line("Cost: " + n.cost() + " levels", canAfford(n) ? COST_OK : COST_NO));
+        }
+
+        int lineH = font.lineHeight + 2;
+        int w = 0;
+        for (Line l : lines) w = Math.max(w, font.width(l.text()));
+        w += 10;
+        int h = lines.size() * lineH + 6;
+
+        int tx = Math.min(mouseX + 10, width - w - 2);
+        int ty = Math.clamp(mouseY - 4, 2, height - h - 2);
+
+        g.fill(tx - 1, ty - 1, tx + w + 1, ty + h + 1, 0xFFE0B040);
+        g.fill(tx, ty, tx + w, ty + h, 0xF0100A04);
+
+        int ly = ty + 4;
+        for (Line l : lines) {
+            g.text(font, l.text(), tx + 5, ly, l.color());
+            ly += lineH;
+        }
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
     }
 }

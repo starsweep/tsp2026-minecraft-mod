@@ -12,6 +12,8 @@ import java.util.Set;
 public record SkillData(Set<String> unlocked) {
     public static final SkillData EMPTY = new SkillData(Set.of());
 
+    public boolean has(String id) { return unlocked.contains(id); }
+
     public static final Codec<SkillData> CODEC = Codec.STRING.listOf()
             .xmap(l -> new SkillData(Set.copyOf(l)), d -> List.copyOf(d.unlocked()))
             ; // see the note on MapCodec below
