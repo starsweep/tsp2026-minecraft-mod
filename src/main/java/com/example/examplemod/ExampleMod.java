@@ -61,8 +61,6 @@ public class ExampleMod {
             .withTabsBefore(CreativeModeTabs.COMBAT)
             .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
-                output.accept(EXAMPLE_ITEM.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
-
                 // add regular flasks
                 output.accept(ModItems.FLASK_POISON.get());
                 output.accept(ModItems.FLASK_REGEN.get());
