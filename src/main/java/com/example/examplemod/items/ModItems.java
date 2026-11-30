@@ -125,66 +125,73 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Slowness")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 1200)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.SLOWNESS);
                 });
-        FLASK_SPEED = ITEMS.registerItem("swift_flask", FlaskItem::new,
+        FLASK_SPEED = ITEMS.registerItem("flaskspeed", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Swiftness")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 2400)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.SPEED);
                 });
 
-        FLASK_WATER = ITEMS.registerItem("water_flask", FlaskItem::new,
+        FLASK_WATER = ITEMS.registerItem("flaskwaterbreathing", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Water Breathing")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 2400)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.WATER_BREATHING);
                 });
 
-        FLASK_FALL = ITEMS.registerItem("slowfalling_flask", FlaskItem::new,
+        FLASK_FALL = ITEMS.registerItem("flaskslowness", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Slow Falling")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 2400)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.SLOW_FALLING);
                 });
 
-        FLASK_WIND = ITEMS.registerItem("swiftflask", FlaskItem::new,
+        FLASK_WIND = ITEMS.registerItem("flaskwindcharged", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Wind Charging")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 3000)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.WIND_CHARGED);
                 });
-        FLASK_VISION = ITEMS.registerItem("night_flask", FlaskItem::new,
+        FLASK_VISION = ITEMS.registerItem("flasknightvision", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Night Vision")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 2400)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.NIGHT_VISION);
                 });
 
-        FLASK_BLIND = ITEMS.registerItem("blind_flask", FlaskItem::new,
+        FLASK_BLIND = ITEMS.registerItem("flaskblindness", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Blindness")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 1200)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.BLINDNESS);
                 });
 
@@ -193,18 +200,20 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Leaping")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 2400)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.JUMP_BOOST);
                 });
 
-        FLASK_LEVI = ITEMS.registerItem("levitating_flask", FlaskItem::new,
+        FLASK_LEVI = ITEMS.registerItem("flasklevi", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Levitating")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 150)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.LEVITATION);
                 });
 
@@ -213,18 +222,20 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Invisibility")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 2400)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.INVISIBILITY);
                 });
 
-        FLASK_FIRERES = ITEMS.registerItem("fire_flask", FlaskItem::new,
+        FLASK_FIRERES = ITEMS.registerItem("flaskfireresistance", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Fire Resistance")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 2400)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.FIRE_RESISTANCE);
                 });
 
@@ -233,8 +244,9 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Withering")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 300)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.WITHER);
                 });
 
@@ -243,8 +255,9 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Harming")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 1)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.INSTANT_DAMAGE);
                 });
 
@@ -253,12 +266,13 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Healing")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 1)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.INSTANT_HEALTH);
                 });
 
-        SFLASK_POISON = ITEMS.registerItem("splash_poison", SplashFlaskItem::new,
+        SFLASK_POISON = ITEMS.registerItem("splashflaskpoison", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Poison")
@@ -268,7 +282,7 @@ public class ModItems {
                             .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.POISON));
                 });
-        SFLASK_REGEN = ITEMS.registerItem("splash_regen", SplashFlaskItem::new,
+        SFLASK_REGEN = ITEMS.registerItem("splashflaskregeneration", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Regeneration")
@@ -278,7 +292,7 @@ public class ModItems {
                             .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.REGENERATION));
                 });
-        SFLASK_STRENGTH = ITEMS.registerItem("splash_strength", SplashFlaskItem::new,
+        SFLASK_STRENGTH = ITEMS.registerItem("splashflaskstrength", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Strength")
@@ -298,7 +312,7 @@ public class ModItems {
                             .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.WEAKNESS));
                 });
-        SFLASK_SLOW = ITEMS.registerItem("splash_slow", SplashFlaskItem::new,
+        SFLASK_SLOW = ITEMS.registerItem("splashflaskslowness", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Slowness")
@@ -308,7 +322,7 @@ public class ModItems {
                             .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.SLOWNESS));
                 });
-        SFLASK_SPEED = ITEMS.registerItem("splash_swift", SplashFlaskItem::new,
+        SFLASK_SPEED = ITEMS.registerItem("splashflaskspeed", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Swiftness")
@@ -319,7 +333,7 @@ public class ModItems {
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.SWIFTNESS));
                 });
 
-        SFLASK_WATER = ITEMS.registerItem("splash_water", SplashFlaskItem::new,
+        SFLASK_WATER = ITEMS.registerItem("splashflaskwaterbreathing", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Water Breathing")
@@ -330,7 +344,7 @@ public class ModItems {
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.WATER_BREATHING));
                 });
 
-        SFLASK_FALL = ITEMS.registerItem("splash_slowfall", SplashFlaskItem::new,
+        SFLASK_FALL = ITEMS.registerItem("splashflaskslowfalling", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Slow Falling")
@@ -351,7 +365,7 @@ public class ModItems {
                             .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.WIND_CHARGED));
                 });
-        SFLASK_VISION = ITEMS.registerItem("splash_night", SplashFlaskItem::new,
+        SFLASK_VISION = ITEMS.registerItem("splashflasknightvision", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Night Vision")
@@ -362,7 +376,7 @@ public class ModItems {
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.NIGHT_VISION));
                 });
 
-        SFLASK_BLIND = ITEMS.registerItem("splash_blind", SplashFlaskItem::new,
+        SFLASK_BLIND = ITEMS.registerItem("splashflaskblindness", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Blindness")
@@ -378,7 +392,7 @@ public class ModItems {
                             ));
                 });
 
-        SFLASK_JUMP = ITEMS.registerItem("splash_leap", SplashFlaskItem::new,
+        SFLASK_JUMP = ITEMS.registerItem("splashflaskjumpboost", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Leaping")
@@ -389,7 +403,7 @@ public class ModItems {
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.LEAPING));
                 });
 
-        SFLASK_LEVI = ITEMS.registerItem("splash_levi", SplashFlaskItem::new,
+        SFLASK_LEVI = ITEMS.registerItem("splashflasklevitation", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Levitating")
@@ -405,7 +419,7 @@ public class ModItems {
                             ));
                 });
 
-        SFLASK_INVIS = ITEMS.registerItem("splash_invis", SplashFlaskItem::new,
+        SFLASK_INVIS = ITEMS.registerItem("splashflaskinvisibility", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Invisibility")
@@ -416,7 +430,7 @@ public class ModItems {
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.INVISIBILITY));
                 });
 
-        SFLASK_FIRERES = ITEMS.registerItem("splash_fire", SplashFlaskItem::new,
+        SFLASK_FIRERES = ITEMS.registerItem("splashflaskfireresistance", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Fire Resistance")
@@ -427,7 +441,7 @@ public class ModItems {
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.FIRE_RESISTANCE));
                 });
 
-        SFLASK_WITHER = ITEMS.registerItem("splash_wither", SplashFlaskItem::new,
+        SFLASK_WITHER = ITEMS.registerItem("splashflaskwither", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Withering")
@@ -442,7 +456,7 @@ public class ModItems {
                                     Optional.empty() ));
                 });
 
-        SFLASK_INSTADMG = ITEMS.registerItem("splash_harm", SplashFlaskItem::new,
+        SFLASK_INSTADMG = ITEMS.registerItem("splashflaskharming", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Harming")
@@ -453,7 +467,7 @@ public class ModItems {
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.HARMING));
                 });
 
-        SFLASK_INSTAHEAL = ITEMS.registerItem("splash_health", SplashFlaskItem::new,
+        SFLASK_INSTAHEAL = ITEMS.registerItem("splashflaskhealing", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Healing")
