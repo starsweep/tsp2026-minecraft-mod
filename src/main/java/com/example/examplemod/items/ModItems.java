@@ -125,9 +125,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Slowness")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 1200)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.SLOWNESS);
                 });
         FLASK_SPEED = ITEMS.registerItem("flaskspeed", FlaskItem::new,
@@ -135,7 +134,7 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Swiftness")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 2400)
                             .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.SPEED);
@@ -146,9 +145,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Water Breathing")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 2400)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.WATER_BREATHING);
                 });
 
@@ -157,9 +155,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Slow Falling")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 2400)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.SLOW_FALLING);
                 });
 
@@ -168,9 +165,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Wind Charging")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 3000)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.WIND_CHARGED);
                 });
         FLASK_VISION = ITEMS.registerItem("flasknightvision", FlaskItem::new,
@@ -178,9 +174,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Night Vision")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 2400)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.NIGHT_VISION);
                 });
 
@@ -189,9 +184,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Blindness")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 1200)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.BLINDNESS);
                 });
 
@@ -200,9 +194,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Leaping")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 2400)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.JUMP_BOOST);
                 });
 
@@ -211,9 +204,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Levitating")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 150)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.LEVITATION);
                 });
 
@@ -222,9 +214,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Invisibility")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 2400)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.INVISIBILITY);
                 });
 
@@ -233,9 +224,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Fire Resistance")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 2400)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.FIRE_RESISTANCE);
                 });
 
@@ -244,9 +234,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Withering")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 300)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.WITHER);
                 });
 
@@ -255,9 +244,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Harming")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 1)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.INSTANT_DAMAGE);
                 });
 
@@ -266,9 +254,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Flask of Healing")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 1)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.INSTANT_HEALTH);
                 });
 
@@ -277,9 +264,8 @@ public class ModItems {
                     return props
                             .overrideDescription("Splash Flask of Poison")
                             .stacksTo(1)
-                            .component(ModDataComponents.CHARGES.get(), 5)
+                            .durability(5)
                             .component(ModDataComponents.DURATION.get(), 600)
-                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.POISON));
                 });
         SFLASK_REGEN = ITEMS.registerItem("splashflaskregeneration", SplashFlaskItem::new,
