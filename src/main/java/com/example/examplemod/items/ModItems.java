@@ -264,8 +264,9 @@ public class ModItems {
                     return props
                             .overrideDescription("Splash Flask of Poison")
                             .stacksTo(1)
-                            .durability(5)
+                            .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 600)
+                            .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.POISON));
                 });
         SFLASK_REGEN = ITEMS.registerItem("splash_regen", SplashFlaskItem::new,
