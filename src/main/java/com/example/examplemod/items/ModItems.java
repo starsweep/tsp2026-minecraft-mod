@@ -152,7 +152,7 @@ public class ModItems {
                             .component(ModDataComponents.EFFECT.get(), MobEffects.WATER_BREATHING);
                 });
 
-        FLASK_FALL = ITEMS.registerItem("flaskslowness", FlaskItem::new,
+        FLASK_FALL = ITEMS.registerItem("flaskslowfalling", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Slow Falling")
