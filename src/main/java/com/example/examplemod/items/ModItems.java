@@ -84,6 +84,7 @@ public class ModItems {
         SHIELD_SPEAR = ITEMS.registerItem("shield_spear", Item::new, props -> props);
         MACE_SKILL = ITEMS.registerItem("mace_skill", Item::new, props -> props);
 
+
         FLASK_POISON = ITEMS.registerItem("poison_flask", FlaskItem::new,
                 props -> {
                     return props
@@ -111,7 +112,7 @@ public class ModItems {
                             .component(ModDataComponents.DURATION.get(), 2400)
                             .component(ModDataComponents.EFFECT.get(), MobEffects.STRENGTH);
                 });
-        FLASK_WEAK = ITEMS.registerItem("flaskweakness", FlaskItem::new,
+        FLASK_WEAK = ITEMS.registerItem("weak_flask", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Weakness")
@@ -160,7 +161,7 @@ public class ModItems {
                             .component(ModDataComponents.EFFECT.get(), MobEffects.SLOW_FALLING);
                 });
 
-        FLASK_WIND = ITEMS.registerItem("flaskwindcharged", FlaskItem::new,
+        FLASK_WIND = ITEMS.registerItem("wind_flask", FlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Flask of Wind Charging")
@@ -289,7 +290,7 @@ public class ModItems {
                             .component(ModDataComponents.MAX_CHARGES.get(), 5)
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRENGTH));
                 });
-        SFLASK_WEAK = ITEMS.registerItem("splashflaskweakness", SplashFlaskItem::new,
+        SFLASK_WEAK = ITEMS.registerItem("splash_weak", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Weakness")
@@ -342,7 +343,7 @@ public class ModItems {
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.SLOW_FALLING));
                 });
 
-        SFLASK_WIND = ITEMS.registerItem("splashflaskwindcharged", SplashFlaskItem::new,
+        SFLASK_WIND = ITEMS.registerItem("splash_wind", SplashFlaskItem::new,
                 props -> {
                     return props
                             .overrideDescription("Splash Flask of Wind Charging")
