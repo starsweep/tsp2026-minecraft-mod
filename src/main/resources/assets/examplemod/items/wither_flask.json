@@ -5,7 +5,7 @@
     "index": 0,
     "fallback": {
       "type": "minecraft:model",
-      "model": "examplemod:item/flasks/empty_flask"
+      "model": "examplemod:item/flasks/wither_full"
     },
     "entries": [
       {

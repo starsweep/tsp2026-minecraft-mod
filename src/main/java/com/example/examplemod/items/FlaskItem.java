@@ -27,8 +27,6 @@ import net.minecraft.world.phys.HitResult;
 import org.jspecify.annotations.NonNull;
 
 public class FlaskItem extends Item {
-    int charges;
-    int chargesMax = -1;
     int duration;
     Holder<MobEffect> effect;
 
@@ -42,8 +40,6 @@ public class FlaskItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide()) return InteractionResult.SUCCESS; // handle client
 
-        chargesMax = stack.getOrDefault(ModDataComponents.MAX_CHARGES.get(), 0);
-        charges = stack.getOrDefault(ModDataComponents.CHARGES.get(), 0);
         duration = stack.getOrDefault(ModDataComponents.DURATION.get(), 0);
         effect = stack.getOrDefault(ModDataComponents.EFFECT.get(), MobEffects.POISON);
 
@@ -56,22 +52,22 @@ public class FlaskItem extends Item {
             if(level.getFluidState(pos).is(FluidTags.WATER)) {
                 level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOTTLE_FILL, SoundSource.NEUTRAL, 1.0F, 1.0F);
                 level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
-                stack.set(ModDataComponents.CHARGES.get(), chargesMax);
+                stack.setDamageValue(0);
                 return InteractionResult.SUCCESS;
             } else if (state.is(BlockTags.CAULDRONS) && level.getBlockState(pos).is(Blocks.WATER_CAULDRON)) {
                 // left separate so that it can drain cauldron in the future
                 level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOTTLE_FILL, SoundSource.NEUTRAL, 1.0F, 1.0F);
                 level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
-                stack.set(ModDataComponents.CHARGES.get(), chargesMax);
+                stack.setDamageValue(0);
                 return InteractionResult.SUCCESS;
             }
         }
 
-        if (charges <= 0) return InteractionResult.FAIL;
+        if (stack.getDamageValue() >= stack.getMaxDamage()) return InteractionResult.FAIL;
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_DRINK, SoundSource.NEUTRAL, 1.0F, 1.0F);
         player.gameEvent(GameEvent.DRINK);
-        stack.set(ModDataComponents.CHARGES.get(), charges - 1);
+        stack.setDamageValue(stack.getDamageValue() + 1);
         player.getCooldowns().addCooldown(stack, 20);
 
 
@@ -84,5 +80,10 @@ public class FlaskItem extends Item {
         player.addEffect(instance);
 
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return false;
     }
 }
