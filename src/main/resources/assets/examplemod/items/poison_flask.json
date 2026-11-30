@@ -5,35 +5,35 @@
     "notmalize": false,
     "fallback": {
       "type": "minecraft:model",
-      "model": "examplemod:item/flasks/poison_full"
+      "model": "examplemod:item/flasks/poison/poison_full"
     },
     "entries": [
       {
         "threshold": 0.2,
         "model": {
           "type": "minecraft:model",
-          "model": "examplemod:item/flasks/poison_1"
+          "model": "examplemod:item/flasks/poison/poison_1"
         }
       },
       {
         "threshold": 0.4,
         "model": {
           "type": "minecraft:model",
-          "model": "examplemod:item/flasks/poison_2"
+          "model": "examplemod:item/flasks/poison/poison_2"
         }
       },
       {
         "threshold": 0.6,
         "model": {
           "type": "minecraft:model",
-          "model": "examplemod:item/flasks/poison_3"
+          "model": "examplemod:item/flasks/poison/poison_3"
         }
       },
       {
         "threshold": 0.8,
         "model": {
           "type": "minecraft:model",
-          "model": "examplemod:item/flasks/poison_4"
+          "model": "examplemod:item/flasks/poison/poison_4"
         }
       },
       {

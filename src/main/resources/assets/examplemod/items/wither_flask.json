@@ -1,46 +1,46 @@
 {
   "model": {
     "type": "minecraft:range_dispatch",
-    "property": "minecraft:custom_model_data",
-    "index": 0,
+    "property": "minecraft:damage",
+    "notmalize": false,
     "fallback": {
       "type": "minecraft:model",
-      "model": "examplemod:item/flasks/wither_full"
+      "model": "examplemod:item/flasks/wither/wither_full"
     },
     "entries": [
+      {
+        "threshold": 0.2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "examplemod:item/flasks/wither/wither_1"
+        }
+      },
+      {
+        "threshold": 0.4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "examplemod:item/flasks/wither/wither_2"
+        }
+      },
+      {
+        "threshold": 0.6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "examplemod:item/flasks/wither/wither_3"
+        }
+      },
+      {
+        "threshold": 0.8,
+        "model": {
+          "type": "minecraft:model",
+          "model": "examplemod:item/flasks/wither/wither_4"
+        }
+      },
       {
         "threshold": 1.0,
         "model": {
           "type": "minecraft:model",
-          "model": "examplemod:item/flasks/wither_4"
-        }
-      },
-      {
-        "threshold": 2.0,
-        "model": {
-          "type": "minecraft:model",
-          "model": "examplemod:item/flasks/wither_3"
-        }
-      },
-      {
-        "threshold": 3.0,
-        "model": {
-          "type": "minecraft:model",
-          "model": "examplemod:item/flasks/wither_2"
-        }
-      },
-      {
-        "threshold": 4.0,
-        "model": {
-          "type": "minecraft:model",
-          "model": "examplemod:item/flasks/wither_1"
-        }
-      },
-      {
-        "threshold": 5.0,
-        "model": {
-          "type": "minecraft:model",
-          "model": "examplemod:item/flasks/wither_full"
+          "model": "examplemod:item/flasks/empty_flask"
         }
       }
     ]
