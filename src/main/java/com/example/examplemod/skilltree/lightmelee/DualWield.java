@@ -30,7 +30,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -60,15 +62,20 @@ public final class DualWield {
 
     public static void offhandAttack(ServerPlayer p, int targetId) {
         if (!isActive(p) || !(p.level() instanceof ServerLevel level)) return;
+        long now = level.getGameTime();
+
+        if (targetId < 0) { // swung at air
+            LAST_OFFHAND.put(p.getUUID(), now);
+            playOffhandSwing(p, now);
+            return;
+        }
+
         if (!(level.getEntity(targetId) instanceof LivingEntity target) || !target.isAlive() || target == p) return;
         if (target.getBoundingBox().distanceToSqr(p.getEyePosition()) > 5.0 * 5.0) return;  // eye to hitbox
 
-        // separate offhand cooldown
-        long now = level.getGameTime();
         double period = 20.0 / p.getAttributeValue(Attributes.ATTACK_SPEED);
         double ticks = now - LAST_OFFHAND.getOrDefault(p.getUUID(), now - 100L);
         float scale = (float) Math.clamp((ticks + 0.5) / period, 0.0, 1.0);
-        if (scale < MIN_SWING - 0.05f) return;
 
         ItemStack main = p.getMainHandItem(), off = p.getOffhandItem();
 
@@ -80,12 +87,21 @@ public final class DualWield {
                 level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(OFFHAND_ATTACK), p);
         dmg = EnchantmentHelper.modifyDamage(level, off, target, source, dmg);
 
-        p.swing(InteractionHand.OFF_HAND, SwingAnimation.DEFAULT, true);
+        long mainSwungAt = MAIN_SWING.getOrDefault(p.getUUID(), -100L);
+        long sinceMain = now - mainSwungAt;
+
+        if (sinceMain < 3) {   // main arm swung under 3 ticks ago, so a new swing would be dropped
+            PENDING_SWING.put(p.getUUID(), mainSwungAt + 3);
+        } else {
+            p.swing(InteractionHand.OFF_HAND, SwingAnimation.DEFAULT, true);
+        }
 
         boolean canSweep = scale > 0.9f && p.onGround() && !p.isSprinting() && off.is(ItemTags.SWORDS);
 
+        offhandScale = scale;
+        LAST_OFFHAND.put(p.getUUID(), now);
+
         float hpBefore = target.getHealth();
-        target.setInvulnerableTime(0);
         boolean returned = target.hurtServer(level, source, dmg);
         boolean landed = returned || target.getHealth() < hpBefore || target.isDeadOrDying();
 
@@ -103,7 +119,7 @@ public final class DualWield {
             if (e instanceof ArmorStand a && a.isMarker()) continue;
             if (e instanceof TamableAnimal t && t.isOwnedBy(p)) continue;
             if (p.distanceToSqr(e) >= 9.0) continue;
-            e.setInvulnerableTime(0);
+
             e.hurtServer(level, source, 1.0f);
         }
 
@@ -115,7 +131,8 @@ public final class DualWield {
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX() + dx, p.getY(0.5), p.getZ() + dz, 0, dx, 0, dz, 0);
     }
 
-    // damage penalty for dual wield
+    private static float offhandScale = 1f; // offhand swing charge
+
     @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent e) {
         if (!(e.getSource().getEntity() instanceof Player p) || !isActive(p)) return;
@@ -126,21 +143,43 @@ public final class DualWield {
 
         e.setAmount(e.getAmount() * DAMAGE_MULT);
 
-        if (mainHand && p.getAttackStrengthScale(0.5f) >= MIN_SWING) {
-            e.getEntity().setInvulnerableTime(0);
+        float charge = offHand ? offhandScale : p.getAttackStrengthScale(0.5f);
+        if (charge >= 0.9f) e.setInvulnerabilityTicks(10);   // only charged hits free target for other hand
+    }
+
+    private static final Map<UUID, Long> PENDING_SWING = new HashMap<>();
+
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        Long due = PENDING_SWING.get(p.getUUID());
+        if (due != null && p.level().getGameTime() >= due) {
+            PENDING_SWING.remove(p.getUUID());
+            p.swing(InteractionHand.OFF_HAND, SwingAnimation.DEFAULT, true);
         }
     }
 
+    private static final Map<UUID, Long> MAIN_SWING = new HashMap<>();
+
     @SubscribeEvent
-    public static void onDamaged(LivingDamageEvent.Post e) {
-        if (e.getSource().getEntity() instanceof Player p
-                && e.getSource().is(DamageTypes.PLAYER_ATTACK) && isActive(p)) {
-            e.getEntity().setInvulnerableTime(0);
+    public static void onMainSwing(AttackEntityEvent e) {
+        if (!e.getEntity().level().isClientSide()) {
+            MAIN_SWING.put(e.getEntity().getUUID(), e.getEntity().level().getGameTime());
+        }
+    }
+
+    private static void playOffhandSwing(ServerPlayer p, long now) {
+        long mainSwungAt = MAIN_SWING.getOrDefault(p.getUUID(), -100L);
+        if (now - mainSwungAt < 3) {
+            PENDING_SWING.put(p.getUUID(), mainSwungAt + 3);
+        } else {
+            p.swing(InteractionHand.OFF_HAND, SwingAnimation.DEFAULT, true);
         }
     }
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         LAST_OFFHAND.remove(e.getEntity().getUUID());
+        PENDING_SWING.remove(e.getEntity().getUUID());
     }
 }

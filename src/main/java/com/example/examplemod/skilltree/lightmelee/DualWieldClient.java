@@ -7,6 +7,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,14 +32,17 @@ public class DualWieldClient {
         Player p = mc.player;
         if (p == null || !DualWield.isActive(p)) return;
 
-        if (mc.hitResult instanceof EntityHitResult hit
-                && hit.getEntity() instanceof LivingEntity target
-                && !(target instanceof AbstractVillager)) {
-            e.setCanceled(true);
-            e.setSwingHand(false);
-            if (offhandProgress(p) < DualWield.MIN_SWING) return;
-            ClientPacketDistributor.sendToServer(new OffhandAttackPayload(target.getId()));
-            lastOffhand = p.level().getGameTime();
+        int targetId = -1; // -1 = swung at air
+        if (mc.hitResult instanceof BlockHitResult) return; // let block interactions work
+        if (mc.hitResult instanceof EntityHitResult hit) {
+            if (!(hit.getEntity() instanceof LivingEntity target)
+                    || target instanceof AbstractVillager) return; // items frames, villagers etc. keep normal interaction
+            targetId = target.getId();
         }
+
+        e.setCanceled(true);
+        e.setSwingHand(false);
+        ClientPacketDistributor.sendToServer(new OffhandAttackPayload(targetId));
+        lastOffhand = p.level().getGameTime();
     }
 }
