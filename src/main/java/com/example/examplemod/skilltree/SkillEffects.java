@@ -51,7 +51,7 @@ public class SkillEffects {
         }
     }
 
-    // Ranged: 5% chance to not use a fired arrow from a bow
+    // Ranged: 5% chance to not use a fired arrow (from a bow for now)
     @SubscribeEvent
     public static void onArrowLoose(ArrowLooseEvent e) {
         Player p = e.getEntity();

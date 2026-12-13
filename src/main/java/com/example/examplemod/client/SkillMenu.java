@@ -67,10 +67,10 @@ public class SkillMenu extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(g, mouseX, mouseY, partialTick);
 
-        // Frame and parchment-dark background
+        // Frame and background
         g.fill(left() - 3, top() - 3, right() + 3, bottom() + 3, 0xFF6B5428);
         g.fill(left(), top(), right(), bottom(), 0xFF1C1610);
 

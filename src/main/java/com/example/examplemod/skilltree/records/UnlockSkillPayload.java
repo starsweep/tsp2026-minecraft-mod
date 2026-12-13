@@ -3,6 +3,8 @@ package com.example.examplemod.skilltree.records;
 import com.example.examplemod.data.ModAttachments;
 import com.example.examplemod.skilltree.SkillRegistry;
 import com.example.examplemod.skilltree.SkillRules;
+import com.example.examplemod.skilltree.lightmelee.DualWield;
+import com.example.examplemod.skilltree.lightmelee.records.OffhandAttackPayload;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -28,7 +30,12 @@ public record UnlockSkillPayload(String skillId) implements CustomPacketPayload 
 
     @SubscribeEvent
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(TYPE, STREAM_CODEC, UnlockSkillPayload::handle);
+        event.registrar("1")
+                .playToServer(TYPE, STREAM_CODEC, UnlockSkillPayload::handle)
+                .playToServer(OffhandAttackPayload.TYPE, OffhandAttackPayload.STREAM_CODEC,
+                        (p, ctx) -> ctx.enqueueWork(() -> {
+                            if (ctx.player() instanceof ServerPlayer sp) DualWield.offhandAttack(sp, p.targetId());
+                        }));
     }
 
     private static void handle(UnlockSkillPayload payload, IPayloadContext ctx) {
