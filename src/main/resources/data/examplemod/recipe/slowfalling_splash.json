@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:red_mushroom",
+    "minecraft:glass_bottle",
+    "minecraft:phantom_membrane",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "count": 1,
+    "id": "examplemod:splash_slowfall",
+    "components": {
+      "examplemod:charges": 0
+    }
+  }
+}

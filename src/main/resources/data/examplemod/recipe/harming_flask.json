@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:red_mushroom",
+    "minecraft:glass_bottle",
+    "minecraft:glistering_melon_slice",
+    "minecraft:fermented_spider_eye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "examplemod:harming_flask",
+    "components": {
+      "minecraft:damage": 5
+    }
+  }
+}

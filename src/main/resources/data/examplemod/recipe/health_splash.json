@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:red_mushroom",
+    "minecraft:glass_bottle",
+    "minecraft:glistering_melon_slice",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "count": 1,
+    "id": "examplemod:splash_health",
+    "components": {
+      "examplemod:charges": 0
+    }
+  }
+}

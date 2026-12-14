@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:red_mushroom",
+    "minecraft:glass_bottle",
+    "minecraft:pufferfish"
+  ],
+  "result": {
+    "count": 1,
+    "id": "examplemod:water_flask",
+    "components": {
+      "minecraft:damage": 5
+    }
+  }
+}

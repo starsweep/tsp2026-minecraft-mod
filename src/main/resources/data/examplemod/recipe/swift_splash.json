@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:red_mushroom",
+    "minecraft:glass_bottle",
+    "minecraft:sugar",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "count": 1,
+    "id": "examplemod:splash_swift",
+    "components": {
+      "examplemod:charges": 0
+    }
+  }
+}

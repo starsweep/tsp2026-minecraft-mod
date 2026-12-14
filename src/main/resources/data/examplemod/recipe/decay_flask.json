@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:red_mushroom",
+    "minecraft:glass_bottle",
+    "minecraft:wither_rose"
+  ],
+  "result": {
+    "count": 1,
+    "id": "examplemod:decay_flask",
+    "components": {
+      "minecraft:damage": 5
+    }
+  }
+}

@@ -230,10 +230,10 @@ public class ModItems {
                             .component(ModDataComponents.EFFECT.get(), MobEffects.FIRE_RESISTANCE);
                 });
 
-        FLASK_WITHER = ITEMS.registerItem("wither_flask", FlaskItem::new,
+        FLASK_WITHER = ITEMS.registerItem("decay_flask", FlaskItem::new,
                 props -> {
                     return props
-                            .overrideDescription("Flask of Withering")
+                            .overrideDescription("Flask of Decay")
                             .stacksTo(1)
                             .durability(5)
                             .component(ModDataComponents.DURATION.get(), 300)
@@ -429,10 +429,10 @@ public class ModItems {
                             .component(DataComponents.POTION_CONTENTS, new PotionContents(Potions.FIRE_RESISTANCE));
                 });
 
-        SFLASK_WITHER = ITEMS.registerItem("splash_wither", SplashFlaskItem::new,
+        SFLASK_WITHER = ITEMS.registerItem("splash_decay", SplashFlaskItem::new,
                 props -> {
                     return props
-                            .overrideDescription("Splash Flask of Withering")
+                            .overrideDescription("Splash Flask of Decay")
                             .stacksTo(1)
                             .component(ModDataComponents.CHARGES.get(), 5)
                             .component(ModDataComponents.DURATION.get(), 300)

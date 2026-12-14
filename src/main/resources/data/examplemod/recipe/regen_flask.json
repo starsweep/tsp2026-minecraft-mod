@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:red_mushroom",
+    "minecraft:glass_bottle",
+    "minecraft:oxeye_daisy"
+  ],
+  "result": {
+    "count": 1,
+    "id": "examplemod:regen_flask",
+    "components": {
+      "minecraft:damage": 5
+    }
+  }
+}
