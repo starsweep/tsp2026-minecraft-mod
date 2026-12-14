@@ -28,7 +28,6 @@ import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -42,7 +41,6 @@ import java.util.UUID;
 public final class DualWield {
     public static final String SKILL = "Dual Wielding";
     public static final float DAMAGE_MULT = 0.65f;
-    public static final float MIN_SWING = 0.5f;   // swings below this charge do nothing
 
     private static final Map<UUID, Long> LAST_OFFHAND = new HashMap<>();
 
