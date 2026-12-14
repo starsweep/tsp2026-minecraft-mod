@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:red_mushroom",
+    "minecraft:glass_bottle",
+    "minecraft:rabbit_hide",
+    "minecraft:fermented_spider_eye",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "count": 1,
+    "id": "examplemod:splash_slow",
+    "components": {
+      "examplemod:charges": 0
+    }
+  }
+}
