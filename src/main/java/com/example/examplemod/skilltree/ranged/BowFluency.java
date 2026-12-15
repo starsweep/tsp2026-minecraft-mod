@@ -1,4 +1,4 @@
-package com.example.examplemod.skilltree.range;
+package com.example.examplemod.skilltree.ranged;
 
 import com.example.examplemod.ExampleMod;
 import com.example.examplemod.data.ModAttachments;
