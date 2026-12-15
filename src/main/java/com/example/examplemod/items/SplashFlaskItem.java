@@ -1,5 +1,6 @@
 package com.example.examplemod.items;
 
+import com.example.examplemod.data.ModAttachments;
 import com.example.examplemod.data.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -84,7 +85,9 @@ public class SplashFlaskItem extends ThrowableFlaskItem {
                 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F)
         );
 
-        stack.set(ModDataComponents.CHARGES.get(), charges - 1);
+        if(player.getData(ModAttachments.SKILLS).unlocked().contains("Intermediate Brewing")) {
+            if(!roll(player)) stack.set(ModDataComponents.CHARGES.get(), charges - 1);
+        } else stack.set(ModDataComponents.CHARGES.get(), charges - 1);
         player.getCooldowns().addCooldown(stack, 5);
 
         return super.use(level, player, hand);
@@ -99,5 +102,9 @@ public class SplashFlaskItem extends ThrowableFlaskItem {
     @Override
     protected AbstractThrownPotion createPotion(final Level level, final Position position, final ItemStack itemStack) {
         return new ThrownSplashPotion(level, position.x(), position.y(), position.z(), itemStack);
+    }
+
+    private boolean roll(Player p) {
+        return p.getRandom().nextFloat() <= 0.2;
     }
 }

@@ -1,5 +1,6 @@
 package com.example.examplemod.items;
 
+import com.example.examplemod.data.ModAttachments;
 import com.example.examplemod.data.ModDataComponents;
 import com.llamalad7.mixinextras.expression.impl.ast.expressions.NullLiteralExpression;
 import net.minecraft.core.BlockPos;
@@ -67,7 +68,9 @@ public class FlaskItem extends Item {
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_DRINK, SoundSource.NEUTRAL, 1.0F, 1.0F);
         player.gameEvent(GameEvent.DRINK);
-        stack.setDamageValue(stack.getDamageValue() + 1);
+        if(player.getData(ModAttachments.SKILLS).unlocked().contains("Intermediate Brewing")) {
+            if(!roll(player)) stack.setDamageValue(stack.getDamageValue() + 1);
+        } else stack.setDamageValue(stack.getDamageValue() + 1);
         player.getCooldowns().addCooldown(stack, 20);
 
 
@@ -80,6 +83,10 @@ public class FlaskItem extends Item {
         player.addEffect(instance);
 
         return InteractionResult.SUCCESS;
+    }
+
+    private boolean roll(Player p) {
+        return p.getRandom().nextFloat() <= 0.2;
     }
 
     @Override
