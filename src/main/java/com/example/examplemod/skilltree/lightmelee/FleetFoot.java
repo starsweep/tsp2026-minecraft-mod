@@ -5,6 +5,7 @@ import com.example.examplemod.ExampleMod;
 import com.example.examplemod.data.ModAttachments;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -16,9 +17,13 @@ import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = ExampleMod.MODID)
-public class FleetFoot {
+public final class FleetFoot {
 
     public static final String Skill = "Fleet-footed";
+
+    private static final Identifier SPEED_MOD_ID = Identifier.fromNamespaceAndPath(ExampleMod.MODID, "fleet_footed");
+
+    private static final AttributeModifier SPEED_MOD = new AttributeModifier(SPEED_MOD_ID, .20, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
 
     public static boolean isSpear(ItemStack stack) {
         return !stack.isEmpty() && (stack.is(ItemTags.SPEARS) || stack.has(DataComponents.PIERCING_WEAPON));
@@ -30,10 +35,20 @@ public class FleetFoot {
 
     @SubscribeEvent
     public static void onMovmentUpdate(MovementInputUpdateEvent event) {
-        Player player = event.getEntity();;
+        Player player = event.getEntity();
+
+        if(player.level().isClientSide()) return;
+
+        AttributeInstance speed = player.getAttribute(Attributes.MOVEMENT_SPEED);
+        if(speed == null) return;
 
         if(isActive(player)){
-            event.getInput().moveVector = event.getInput().getMoveVector().scale(1.20f);
+            if(!speed.hasModifier(SPEED_MOD_ID)){
+                speed.addTransientModifier(SPEED_MOD);
+            }
+        }
+        else if(speed.hasModifier(SPEED_MOD_ID)){
+            speed.removeModifier(SPEED_MOD);
         }
     }
 }
